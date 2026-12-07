@@ -2,7 +2,7 @@
 
 **AI의 설명을 실제 화면 위의 보조 커서로 보여주는 에이전트 스킬입니다.**
 
-[English](README.md) · [Windows 베타 다운로드](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬](SKILL.md) · [보안 설명](SECURITY.md)
+[통합 안내 / 한국어·English](README.md) · [Windows 베타 다운로드](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬](SKILL.md) · [보안 설명](SECURITY.md)
 
 > 0.3.0 베타 · Windows + 데스크톱 Chrome. 보조 커서는 시범을 보이며, 실제 클릭·파일 선택·저장은 사용자가 직접 합니다.
 
