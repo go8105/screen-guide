@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko" data-screen-guide-playground="true"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Guide 단계 안내 검사</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;margin:24px;max-width:680px}button{font:inherit;padding:9px;margin:5px}section,nav{border:1px solid #ccc;padding:14px;margin:12px 0}[hidden]{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3effa;padding:12px}#dropzone{padding:28px;border:2px dashed #aaa}input[type=file]{display:none}</style>
+<h1>생산계획 단계 안내 검사</h1><p>FEMS 동작을 흉내 낸 로컬 검사입니다. 파일·네트워크·업무 저장을 사용하지 않습니다.</p>
+<button id="begin">닫힌 메뉴부터 업로드 안내 검사</button><button id="bounds">패널 화면 안쪽 검사</button>
+<nav><button id="parent">생산·운영 관리</button><div id="submenu" hidden><button id="child">생산·작업지시 현황</button></div></nav>
+<section id="production" hidden><button id="plan">생산계획</button><button id="upload">엑셀 업로드</button></section>
+<section id="dialog" hidden><h2>작업지시서 업로드</h2><div id="dropzone"><input type="file" accept=".xlsx,.xls"><p>파일을 드래그하여 놓거나, 클릭하여 선택하세요</p></div><button id="fake-file">검사 전용: 파일 선택 완료 흉내</button><button id="validate" disabled>검증 시작 →</button><button id="commit" hidden>적재 →</button></section>
+<pre id="result">검사 대기</pre><pre id="state"></pre>
+<script src="../extension/core.js"></script><script src="../extension/content.js"></script><script src="workflow-check.js"></script></html>

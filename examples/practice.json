@@ -1,0 +1,8 @@
+{
+  "action": "guide",
+  "steps": [
+    {"action":"click","target":{"selector":"#production-menu"},"label":"생산관리 메뉴를 직접 눌러주세요.","waitFor":"click"},
+    {"action":"click","target":{"selector":"#production-plan"},"label":"생산계획을 눌러주세요.","waitFor":"click"},
+    {"action":"point","target":{"selector":"#new-plan"},"label":"등록 버튼은 여기입니다. 실제 입력은 직접 진행하세요."}
+  ]
+}

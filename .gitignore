@@ -1,0 +1,9 @@
+agent/*.exe
+agent/com.screen_guide.bridge.json
+__pycache__/
+*.pyc
+.env
+.env.*
+work/
+dist/
+*.zip

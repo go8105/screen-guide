@@ -1,0 +1,7 @@
+{
+  "action": "guide",
+  "steps": [
+    {"action": "click", "target": {"text": "생산·작업지시 현황"}, "label": "생산·운영 관리가 펼쳐진 상태에서 이 메뉴를 눌러주세요.", "waitFor": "click"},
+    {"action": "point", "target": {"text": "생산계획"}, "label": "이 탭에서 생산계획을 조회합니다."}
+  ]
+}

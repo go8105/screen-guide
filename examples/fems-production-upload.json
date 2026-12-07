@@ -1,0 +1,59 @@
+{
+  "action": "guide",
+  "steps": [
+    {
+      "action": "click",
+      "target": {
+        "text": "생산·운영 관리"
+      },
+      "label": "먼저 생산·운영 관리 메뉴를 직접 눌러 펼쳐주세요.",
+      "waitFor": "click"
+    },
+    {
+      "action": "click",
+      "target": {
+        "text": "생산·작업지시 현황"
+      },
+      "label": "생산·작업지시 현황을 눌러 이동해주세요.",
+      "waitFor": "click"
+    },
+    {
+      "action": "click",
+      "target": {
+        "text": "생산계획"
+      },
+      "label": "생산계획 탭을 눌러주세요. 도입기업·공장·대상 월도 확인해주세요.",
+      "waitFor": "click"
+    },
+    {
+      "action": "click",
+      "target": {
+        "text": "엑셀 업로드"
+      },
+      "label": "엑셀 업로드를 눌러 파일 선택 창을 열어주세요. 확정된 월에는 사용할 수 없습니다.",
+      "waitFor": "click"
+    },
+    {
+      "action": "point",
+      "target": {
+        "selector": "div:has(> input[type=\"file\"][accept=\".xlsx,.xls\"])"
+      },
+      "label": "이 영역에 엑셀 파일을 놓거나 눌러 선택해주세요. 보조 커서는 파일을 전송하지 않습니다."
+    },
+    {
+      "action": "click",
+      "target": {
+        "text": "검증 시작 →"
+      },
+      "label": "파일 선택을 기다립니다. 버튼이 활성화되면 검증 시작을 직접 눌러주세요. 선택한 파일이 FEMS로 전송됩니다.",
+      "waitFor": "click"
+    },
+    {
+      "action": "point",
+      "target": {
+        "text": "적재 →"
+      },
+      "label": "검증 결과의 오류·경고와 대상 월을 확인해주세요. 실제 저장은 이 적재 버튼입니다. 최종 확인 후 직접 결정하세요."
+    }
+  ]
+}

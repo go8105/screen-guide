@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Screen Guide",
+  "version": "0.3.0",
+  "description": "AI 에이전트의 안내를 현재 화면 위의 보조 커서로 보여줍니다. 클릭·드래그는 시연이며 실제 작업은 사용자가 합니다.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "native-background.js"
+  },
+  "action": {
+    "default_popup": "fems-popup.html",
+    "default_title": "Screen Guide · 이 탭 연결",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Q/B0UYKI9xPDe5xtMRppYb1SRSyTJOjnxmDvdRjbN9k6xxP9lHkjzEuawhTKpA2h9VuFUDrq/zXJipxUofF3jEYQI1wwFcYUpUVV4fRIFfw/v6hQhqIfAKBgqjqFMqqIMZugJjuIFlsX99jSSZjVjTvP6OreqPPowPCBf2VMb4B0cpDUUkXGxR8IJXmQ78r8I6AIlytiRcBL2K2bTffxXWf6dkhGKz2MceCa5pg5rT0OMR2Jhvzx6IicParOqqAdqLD9Qybd5em18Q/Yrh2bSRVlkgtO+RLe9INwmuDhyqep5YBi3rF2EBJFkea/Jh/HLaeSQ7bKfHvfugS+VOiUQIDAQAB",
+  "optional_permissions": [
+    "nativeMessaging"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

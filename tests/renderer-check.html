@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko" data-screen-guide-playground="true"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Guide 렌더러 검사</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;margin:30px;max-width:700px}label{display:block;margin:12px 0}input,textarea,button{font:inherit;padding:8px}#result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1edf9;padding:15px}#target{margin:30px 0}section{margin-top:30px}</style>
+<h1>렌더러 보안·동작 검사</h1><p>모든 입력은 검사 전용 가짜 값입니다. FEMS에 연결하거나 데이터를 전송하지 않습니다.</p>
+<label>사용자 이름<input id="private-input" value="FAKE_INPUT_VALUE_NOT_FOR_INSPECT"></label>
+<label>비밀번호<input id="private-password" type="password" value="FAKE_PASSWORD_NOT_FOR_INSPECT"></label>
+<label>내부 메모<textarea id="private-textarea">FAKE_TEXTAREA_NOT_FOR_INSPECT</textarea></label>
+<button id="target" type="button">검사 대상 버튼</button><p id="counter">실제 클릭: 0</p>
+<section><button id="run-check" type="button">렌더러 검사 실행</button><pre id="result" role="status" aria-live="polite">검사 대기</pre></section>
+<script src="../extension/core.js"></script><script src="../extension/content.js"></script><script src="renderer-check.js"></script></html>
