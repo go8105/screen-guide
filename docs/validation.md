@@ -25,3 +25,9 @@ Removed manual target selection, coordinate picking, speed controls, JSON editin
 ## Automated checks recorded on 2026-12-07
 
 The .NET compiler, core-command checks, native-worker authorization checks, isolated native CLI round-trip and panel event-model checks passed. The new UI could not be manually opened through this environment's browser tool because local file URLs were blocked. Panel checks model geometry and events; they do not certify real Chrome layout, pointer capture or accessibility. Run the HTML checks manually before relying on a production workflow.
+
+## Additional live FEMS check on 2026-12-07
+
+Later on the same day, the existing installed extension was updated to 0.3.0 with its identity and permissions unchanged. On the live FEMS dashboard, the new panel appeared, connected to the native helper, moved by a real title drag, and collapsed/expanded. A native CLI guide pointed to the production menu, waited for a trusted click and completed after the menu opened. A later CLI point command highlighted the equipment forecast menu. This was a limited manual check, not a broad browser or site compatibility certification.
+
+The compact header showed cramped title/control spacing, and opening guidance could leave the primary idle message blank. These are known UI issues for the [improvement roadmap](ROADMAP.md). The local HTML browser-check pages, broad zoom/full-screen coverage, clean-PC installation, human-user research and load testing remain outstanding. Remote browser navigation used to discover a route must not be presented as a successful Screen Guide-only navigation test. The synthetic 1,000-profile assumption model is not real-user evidence.

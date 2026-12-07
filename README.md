@@ -1,6 +1,6 @@
 # Screen Guide
 
-[한국어](#한국어) · [English](#english) · [Windows 베타 다운로드 / Download](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬 / Agent skill](SKILL.md) · [보안 / Security](SECURITY.md)
+[한국어](#한국어) · [English](#english) · [Windows 베타 다운로드 / Download](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬 / Agent skill](SKILL.md) · [보안 / Security](SECURITY.md) · [보완 계획·일정 / Roadmap](docs/ROADMAP.md)
 
 ![Screen Guide 안내 패널 예시 / interface illustration](assets/preview.svg)
 
