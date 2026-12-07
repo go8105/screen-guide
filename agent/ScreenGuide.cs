@@ -131,7 +131,7 @@ internal static class ScreenGuide
             string type = S(request, "type", 20);
             if (fromChrome)
             {
-                if (type == "ping") return D("ok", true, "version", "0.3.0");
+                if (type == "ping") return D("ok", true, "version", "0.4.0");
                 if (type != "poll" && type != "ack" && type != "revoke") throw new ArgumentException("허용되지 않은 확장 요청입니다.");
                 string session = S(request, "session", 100);
                 if (!session.StartsWith(ExtensionId + ":", StringComparison.Ordinal)) throw new ArgumentException("확장 세션이 일치하지 않습니다.");
@@ -166,7 +166,7 @@ internal static class ScreenGuide
                 ackJob.State = "done"; ackJob.Result = result;
                 return D("ok", true);
             }
-            if (type == "status") return D("ok", true, "version", "0.3.0", "sessions", Sessions.Select(item => D("id", item.Key, "url", item.Value.Url, "title", item.Value.Title)).ToArray());
+            if (type == "status") return D("ok", true, "version", "0.4.0", "sessions", Sessions.Select(item => D("id", item.Key, "url", item.Value.Url, "title", item.Value.Title)).ToArray());
             if (type == "command")
             {
                 var command = Validate(request["command"]);
@@ -383,7 +383,7 @@ internal static class ScreenGuide
             Console.OutputEncoding = new UTF8Encoding(false);
             if (args.Length == 0 || args[0] == "help" || args[0] == "--help")
             {
-                Console.WriteLine("Screen Guide 0.3.0 beta (Windows)\ninstall | uninstall | status | inspect --filter TEXT\npoint/click --text TEXT or --selector CSS or --point 0.5,0.5\ndrag --from-selector CSS --to-point 0.65,0.55\nrun GUIDE.json | stop | hide\n--session ID selects a connected page. Click and drag are visual demonstrations only."); return 0;
+                Console.WriteLine("Screen Guide 0.4.0 beta (Windows)\ninstall | uninstall | status | inspect --filter TEXT\npoint/click --text TEXT or --selector CSS or --point 0.5,0.5\ndrag --from-selector CSS --to-point 0.65,0.55\nrun GUIDE.json | stop | hide\n--session ID selects a connected page. Click and drag are visual demonstrations only."); return 0;
             }
             if (args[0] == "install" || args[0] == "uninstall") { Install(args[0] == "uninstall"); return 0; }
             if (args[0] == "extension-id") { Console.WriteLine(ExtensionId); return 0; }

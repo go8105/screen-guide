@@ -1,11 +1,13 @@
 ---
 name: screen-guide
-description: "Show visible cursor guidance on the user's webpage: point to controls, demonstrate clicks or drags, and advance after user clicks. Use when the user wants to be shown where or how to act. Requires Windows, Chrome, the bundled extension and native helper for agent control; demonstrations do not perform real page actions."
+description: "Show people where to act on their webpage with a visible cursor and user-click-gated guidance. Use for requests to be shown a location or procedure. Agent control requires Windows, Chrome and the native helper; real page actions stay with the user."
 ---
 
 # Screen Guide
 
 Resolve the absolute path to `agent/ScreenGuide.exe` in this folder. The extension is a renderer for the current agent, with no embedded model or model API key. It does not automatically connect to a website's own chat. Installation instructions are in README.ko.md / README.md.
+
+For self-service use without an agent, the popup's **이 화면에서 찾기** opens a local goal field. Basic mode requires no native helper or model API and does not authorize agent access. It matches current navigation labels, hidden DOM menus with explicit parents and 15 registered FEMS submenu paths. Only the equipment-forecast path verifies destination URL and heading; other paths confirm menu clicks. It is not general AI chat or universal site knowledge. Do not request model keys for this mode. The optional agent connection below is separate.
 
 ## Connect and select the page
 

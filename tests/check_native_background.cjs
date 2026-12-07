@@ -24,6 +24,8 @@ const send = (message, sender) => new Promise(resolve => {if (!handler(message, 
   assert.equal(await send({type: "sg-authorize", tabId: 101, ai: true}, page), undefined);
   assert.equal(await send({type: "sg-poll"}, {...page, id: "other"}), undefined);
   allowed = false;
+  assert.equal((await send({type: "sg-authorize", tabId: 101, ai: false}, popup)).ok, true);
+  assert.equal(connections, 0, "Basic mode must work without a native host or nativeMessaging permission");
   assert.equal((await send({type: "sg-authorize", tabId: 101, ai: true}, popup)).ok, false);
   allowed = true;
   assert.equal((await send({type: "sg-authorize", tabId: 101, ai: true}, popup)).ok, true);

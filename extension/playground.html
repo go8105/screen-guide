@@ -8,7 +8,7 @@
   <div class="quick"><button id="demo-guide" type="button" class="solid">따라 하기</button><button id="demo-drag" type="button">드래그 시연</button><button id="show-panel" type="button">안내 패널 열기</button></div>
   <div id="feedback" class="feedback" role="status" aria-live="polite">‘따라 하기’로 시작하세요. 패널 제목을 끌어 편한 곳으로 옮길 수 있습니다.</div>
   <section class="workspace" aria-label="생산계획 연습 화면">
-    <nav aria-label="업무 메뉴"><h2>업무 메뉴</h2><button id="production-menu" type="button">생산관리</button><div id="submenu" hidden><button id="production-plan" type="button">생산계획</button></div><button id="stock-menu" type="button">재고관리</button></nav>
+    <nav aria-label="업무 메뉴"><h2>업무 메뉴</h2><button id="production-menu" type="button" aria-expanded="false" aria-controls="submenu">생산관리</button><div id="submenu" hidden><button id="production-plan" type="button">생산계획</button></div><button id="stock-menu" type="button">재고관리</button></nav>
     <div class="content"><div class="title-row"><div><h2>생산계획</h2><p>카드를 내일 계획으로 배치해 보세요.</p></div><button id="new-plan" type="button" class="solid">신규 등록</button></div>
       <div class="board"><section><h3>대기 작업</h3><article id="job-a" class="job" draggable="true" data-guide="job-a"><strong>작업 A</strong><span>제품 A · 100개</span><small>끌어서 이동할 수 있습니다.</small></article></section><section id="tomorrow" class="drop" data-guide="tomorrow"><h3>내일 생산계획</h3><p id="drop-hint">작업을 여기에 놓으세요.</p></section></div>
       <section id="registration" hidden><h3>생산계획 등록</h3><label>품목 <input id="item-name" placeholder="제품 이름"></label><label>수량 <input id="quantity" type="number" min="1" value="100"></label><button id="save-plan" type="button">연습 데이터 저장</button></section>
@@ -16,7 +16,7 @@
     </div>
   </section>
   <details class="checks"><summary>확인할 항목</summary><ol><li>메뉴를 실제 클릭하면 다음 위치를 안내하는지</li><li>드래그 경로가 보여도 원본 카드가 유지되는지</li><li>패널 제목을 마우스와 방향키로 옮길 수 있는지</li><li>접고 펼쳐도 화면 안쪽에 남아 있는지</li><li>Esc로 안내가 멈추는지</li></ol></details>
-  <p class="note">다른 웹사이트에서 사용하려면 Chrome 확장을 설치하세요. AI 연결은 확장과 로컬 연결 도구를 함께 사용합니다.</p>
+  <p class="note">다른 웹사이트에서 사용하려면 Chrome 확장을 설치하세요. 기본 메뉴 검색은 확장만으로 사용합니다. 외부 에이전트 연결 도구는 선택 기능입니다.</p>
 </main>
-<script src="core.js"></script><script src="content.js"></script><script src="playground.js"></script>
+<script src="core.js"></script><script src="search.js"></script><script src="content.js"></script><script src="playground.js"></script>
 </html>

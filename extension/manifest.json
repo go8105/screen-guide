@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Screen Guide",
-  "version": "0.3.0",
-  "description": "AI 에이전트의 안내를 현재 화면 위의 보조 커서로 보여줍니다. 클릭·드래그는 시연이며 실제 작업은 사용자가 합니다.",
+  "version": "0.4.0",
+  "description": "찾고 싶은 화면을 기기 안에서 검색하고 보조 커서로 위치를 안내합니다. 실제 클릭은 사용자가 합니다. 외부 에이전트 연결은 선택 기능입니다.",
   "minimum_chrome_version": "120",
   "permissions": [
     "activeTab",
@@ -14,7 +14,7 @@
   },
   "action": {
     "default_popup": "fems-popup.html",
-    "default_title": "Screen Guide · 이 탭 연결",
+    "default_title": "Screen Guide · 화면 찾기",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
@@ -29,5 +29,6 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
-  }
+  },
+  "version_name": "0.4.0-preview.4"
 }

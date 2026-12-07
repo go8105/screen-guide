@@ -4,7 +4,9 @@
 
 ## 한국어
 
-Screen Guide 0.3.0은 미서명 Windows/Chrome 베타입니다. Chrome 웹스토어 심사나 외부 보안 인증을 받은 제품은 아닙니다. Windows·브라우저의 보안 경고를 우회하지 마세요.
+기본 화면 찾기는 기기 안에서 처리합니다. 검색 범위는 탐색 메뉴이며, 상위 메뉴 연결이 확인된 숨은 항목의 이름도 읽을 수 있습니다. FEMS 등록 경로는 현재 화면에 표시된 활성 상위 메뉴가 있는 경우만 제공합니다. 메뉴·권한을 강제로 열거나 우회하지 않습니다. 검색어·후보를 저장하거나 외부 모델로 보내지 않습니다. 기본 모드는 네이티브 연결 권한을 요청하거나 에이전트 폴링을 시작하지 않습니다. 아래 에이전트 정보 전달은 사용자가 별도로 연결한 경우에만 적용됩니다.
+
+Screen Guide 0.4.0 preview은 미서명 Windows/Chrome 베타입니다. Chrome 웹스토어 심사나 외부 보안 인증을 받은 제품은 아닙니다. Windows·브라우저의 보안 경고를 우회하지 마세요.
 
 ### 접근 권한과 신뢰 범위
 
@@ -42,7 +44,9 @@ Screen Guide 0.3.0은 미서명 Windows/Chrome 베타입니다. Chrome 웹스토
 
 ## English
 
-Screen Guide 0.3.0 is an unsigned Windows/Chrome beta. It is not a Chrome Web Store build or an external security certification. Do not bypass Windows or browser warnings.
+Basic screen finding runs locally. Navigation labels may include hidden DOM items with explicit parent relationships. Registered FEMS paths require a visible, enabled parent group. Guidance does not bypass menu visibility or access controls. Queries and candidates are not stored or sent to a model. Basic mode does not request native messaging or start agent polling. Agent data sharing below applies only after separate agent connection.
+
+Screen Guide 0.4.0 preview is an unsigned Windows/Chrome beta. It is not a Chrome Web Store build or an external security certification. Do not bypass Windows or browser warnings.
 
 ### Boundaries
 

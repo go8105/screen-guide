@@ -10,7 +10,7 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root / 'extension/manifest.json').read_text(encoding='utf-8'))
-assert manifest['version'] == '0.3.0'
+assert manifest['version'] == '0.4.0'
 assert manifest['permissions'] == ['activeTab', 'scripting', 'storage']
 assert manifest['optional_permissions'] == ['nativeMessaging']
 assert not manifest.get('host_permissions') and not manifest.get('content_scripts')
@@ -47,7 +47,7 @@ for page in root.rglob('*.md'):
 
 destination = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / 'dist'
 destination.mkdir(parents=True, exist_ok=True)
-archive_path = destination / 'screen-guide-v0.3.0-windows.zip'
+archive_path = destination / 'screen-guide-v0.4.0-preview.4-windows.zip'
 checksums = ''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix() + '\n' for p in files)
 with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as archive:
     for file in files:

@@ -7,13 +7,13 @@ async function demo(command) {
   catch (error) {statusText(error.name === "AbortError" ? "시연을 중지했습니다." : error.message);}
 }
 document.getElementById("demo-drag").onclick = () => demo({action: "drag", from: {selector: "#job-a"}, to: {selector: "#tomorrow"}, label: "작업 A를 이 영역으로 끌어 놓으세요."});
-document.getElementById("demo-guide").onclick = () => {document.getElementById("submenu").hidden = true; demo({action: "guide", steps: [
+document.getElementById("demo-guide").onclick = () => {document.getElementById("submenu").hidden = true; document.getElementById("production-menu").setAttribute("aria-expanded", "false"); demo({action: "guide", steps: [
   {action: "click", target: {selector: "#production-menu"}, label: "생산관리 메뉴를 직접 눌러주세요.", waitFor: "click"},
   {action: "click", target: {selector: "#production-plan"}, label: "이제 생산계획을 눌러주세요.", waitFor: "click"},
   {action: "click", target: {selector: "#new-plan"}, label: "등록 버튼을 누르면 입력란이 열립니다.", waitFor: "click"}
 ]});};
 document.getElementById("show-panel").onclick = () => guide.show();
-document.getElementById("production-menu").onclick = () => {const menu = document.getElementById("submenu"); menu.hidden = !menu.hidden;};
+document.getElementById("production-menu").onclick = () => {const menu = document.getElementById("submenu"); menu.hidden = !menu.hidden; document.getElementById("production-menu").setAttribute("aria-expanded", String(!menu.hidden));};
 document.getElementById("production-plan").onclick = () => statusText("생산계획 화면입니다. 신규 등록 버튼을 눌러보세요.");
 document.getElementById("stock-menu").onclick = () => statusText("재고관리 메뉴를 눌렀습니다. 연습할 화면은 생산계획입니다.");
 document.getElementById("new-plan").onclick = () => {document.getElementById("registration").hidden = false; statusText("등록 입력란이 열렸습니다. 연습 데이터만 저장됩니다.");};

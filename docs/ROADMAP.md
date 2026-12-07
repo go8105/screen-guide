@@ -10,6 +10,8 @@
 테스트 참여자 모집·보안 검토·상점 심사 등 외부 일정은 확정되지 않았습니다.
 이 문서는 개발 일정표이며, 백그라운드 작업이나 자동 실행 예약을 만들지 않습니다.
 
+12/07 진행: 로컬 목적 입력·검색과 FEMS 15개 하위 메뉴 경로의 첫 체험판 코드를 구현했습니다. 접힌 메뉴 검색·클릭 후 표시 제거·사용 불가 경로의 후보 제외 자동 검사는 통과했습니다. 실제 FEMS에서는 팝업·기본 검색 패널 열기까지만 확인했으며, 목적 입력부터 끝까지 따라가는 검증은 원격 창 활성화 문제로 남아 있습니다. 최신 구현 범위·직접 확인할 순서·후속 검사는 [검증 기록](validation.md)을 따릅니다.
+
 ### 제품 기준
 
 낯선 웹사이트에서 사용자가 원하는 화면까지 직접 찾아가도록 돕습니다.
@@ -58,9 +60,9 @@
 
 | 기간 (2026년) | 작업 | 산출물·확인 기준 | 상태 |
 |---|---|---|---|
-| 12/07(월)~12/08(화) | 범위 확정, 입력·후보·안내 UI 정리, 첫 과제 고정 | 기본/에이전트 연결 구분, 화면 상태와 지원 범위 확정 | 범위·일정 문서 완료 / 구현 예정 |
-| 12/09(수)~12/11(금) | API 없는 목적 검색, 메뉴 추출·동의어, 일반 안내 연결 | 첫 체험판: FEMS의 현재 메뉴 검색과 검증된 경로 1개를 브라우저에서 사용 | 예정 |
-| 12/14(월)~12/16(수) | 접힌·동적 메뉴, 클릭 후 화면 확인, 실패·중단·확대 대응 | 메뉴가 펼쳐진 다음 다시 탐색하고, 목적 화면 도착을 확인 | 예정 |
+| 12/07(월)~12/08(화) | 범위 확정, 입력·후보·안내 UI 정리, 첫 과제 고정 | 기본/에이전트 연결 구분, 화면 상태와 지원 범위 확정 | 코드·문서 구현 / 실제 흐름 검증 중 |
+| 12/09(수)~12/11(금) | API 없는 목적 검색, 메뉴 추출·동의어, 일반 안내 연결 | 첫 체험판: FEMS 등록 경로 15개, 도착 조건 검증은 설비 예측 1개 | 체험판 코드·자동 검사 완료 / 실제 흐름 검증 중 |
+| 12/14(월)~12/16(수) | 접힌·동적 메뉴, 클릭 후 화면 확인, 실패·중단·확대 대응 | 메뉴가 펼쳐진 다음 다시 탐색하고, 목적 화면 도착을 확인 | 접힌 DOM·FEMS 경로 부분 구현 / 확대·다중 도착 검증 예정 |
 | 12/17(목)~12/18(금) | 서로 다른 사이트 구조 검증 | FEMS·은행 공개 메뉴·공공/일반 사이트 등 총 5곳, 과제 30개와 지원표 | 예정 |
 | 12/21(월)~12/24(목) | 설치·권한·개인정보 검토, 에이전트 연결 회귀 확인, 패키징 | 일반 모드의 CMD/API 키 의존 제거, 확대·전체화면·새로고침 체크, 스킬 예제 | 예정 |
 | 12/28(월)~12/30(수) | 실제 사용자 테스트와 우선 결함 수정 | 목표 15명: 낯선 업무 이용자·디지털 초보·에이전트 사용자 각 5명. 기존 검색과 비교 | 참여자 확보 조건부 |
@@ -102,6 +104,8 @@ Created 2026-12-07, Asia/Seoul. The released build remains 0.3.0 beta. This is a
 for 0.4.0, assuming one developer and testing support; it is not a release guarantee or an
 automatic background-work schedule. Weekends and December 25 are excluded from workdays.
 
+Dec 7 progress: the local query field, 15 FEMS submenu paths, hidden DOM menu guidance and click cleanup are implemented with automated checks. Availability is filtered before the result limit. The live popup/basic panel opened, but a remote window-activation failure prevented completing a query-to-click run. See the current scope and hands-on checks in [validation](validation.md).
+
 The goal is to help people find an unfamiliar website screen themselves:
 **enter a goal in the browser → inspect menu candidates → show guidance → wait for the user → verify arrival**.
 Basic use should require no model key, paid model call, Codex app, or native helper.
@@ -111,9 +115,9 @@ The existing agent skill remains an optional entry point to the same guidance en
 
 | Target dates, 2026 | Deliverable |
 |---|---|
-| Dec 7–8 | Scope, UI states, explicit support boundaries and first tasks. Scope/schedule document completed; UI work pending. |
-| Dec 9–11 | Local goal/menu search, aliases and basic mode. First hands-on prototype on FEMS with one verified route. |
-| Dec 14–16 | Collapsed/dynamic menus, trusted-user progression, arrival checks, failure/cancel/zoom handling. |
+| Dec 7–8 | Scope, UI states and first tasks implemented; live flow verification pending. |
+| Dec 9–11 | Local goal/menu search and basic mode implemented; 15 FEMS paths, one destination condition. Automated checks pass; live flow pending. |
+| Dec 14–16 | Hidden DOM and registered FEMS paths partly implemented; broaden arrival conditions and verify cancel/zoom behavior. |
 | Dec 17–18 | Thirty fixed tasks across five sites with different structures, including FEMS and public banking menus. |
 | Dec 21–24 | Installation/privacy/permission review, optional agent integration regression checks, packaging. |
 | Dec 28–30 | Target of 15 real usability participants across three groups, baseline search comparison and priority fixes. Recruitment pending. |

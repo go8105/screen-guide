@@ -1,145 +1,101 @@
 # Screen Guide
 
-[한국어](#한국어) · [English](#english) · [Windows 베타 다운로드 / Download](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬 / Agent skill](SKILL.md) · [보안 / Security](SECURITY.md) · [보완 계획·일정 / Roadmap](docs/ROADMAP.md)
-
-![Screen Guide 안내 패널 예시 / interface illustration](assets/preview.svg)
+[한국어](#한국어) · [English](#english) · [현재 소스 ZIP / Source ZIP](https://github.com/go8105/screen-guide/archive/refs/heads/main.zip) · [개발 일정 / Roadmap](docs/ROADMAP.md) · [보안 / Security](SECURITY.md)
 
 ## 한국어
 
-**AI의 설명을 실제 화면 위의 보조 커서로 보여주는 에이전트 스킬입니다.**
+**찾고 싶은 화면을 브라우저 안에서 입력하고, 보조 커서로 위치를 안내받습니다.**
 
+현재 main은 **0.4.0-preview.4 첫 체험판**입니다. 기본 검색은 기기 안에서 처리하며 API 키·Codex 앱·CMD 설치가 필요 없습니다. 규칙 기반 메뉴 검색이며 AI 채팅이 아닙니다. 사용자가 실제 클릭을 수행합니다. [이전 0.3.0 배포판](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1)에는 새 검색 기능이 없습니다.
 
-> 0.3.0 베타 · Windows + 데스크톱 Chrome. 보조 커서는 시범을 보이며, 실제 클릭·파일 선택·저장은 사용자가 직접 합니다.
+### 설치하고 사용하기
 
+1. 위 **현재 소스 ZIP**을 받아 전체 압축을 풉니다. 기본 검색은 소스 빌드 없이 사용할 수 있습니다.
+2. Chrome의 `chrome://extensions` → 개발자 모드 → **압축해제된 확장 프로그램 로드**에서 `extension` 폴더를 선택합니다. 웹스토어 심사를 받은 배포판은 아닙니다.
+3. 안내할 일반 웹페이지에서 확장 아이콘 → **이 화면에서 찾기**를 누릅니다.
+4. 패널의 **어떤 화면을 찾으세요?** 입력칸에 목적을 쓰고 **찾기**를 누릅니다.
+5. 후보를 선택하면 해당 위치를 안내합니다. 실제 메뉴는 직접 클릭합니다.
 
-### 무엇을 해주나요?
+예: FEMS에서 **“설비별 예측하는 화면 어디로 가?”** → **설비 예측 학습 현황** 후보 → AI 예측 관리 메뉴 위치 → 사용자가 클릭 → 하위 메뉴 위치 → 사용자가 클릭 → URL과 화면 제목으로 도착 확인.
 
-- “업로드 버튼이 어디야?”라는 요청을 연결된 AI가 해석하고, 버튼 위치로 보조 커서를 보냅니다.
-- 실제로 클릭하면 다음 단계의 위치를 안내할 수 있습니다.
-- 드래그의 출발점·도착점과 이동 경로를 눈으로 보여줍니다.
-- 안내 패널은 제목을 끌어서 옮기고 위치를 기억합니다. 제목에 초점을 두고 방향키로도 이동합니다.
-- 접기, Esc로 중지, ×로 닫기·연결 해제를 지원합니다.
+이 순서는 Screen Guide의 로컬 등록 경로로 실행됩니다. Codex가 원격으로 메뉴를 대신 찾아 클릭하는 흐름이 아닙니다. 개발자가 자동화 도구로 클릭해 검사한 경우와 실제 사용자가 따라 한 경우는 검증 기록에서 구분합니다.
 
-이 확장에는 별도 AI 채팅창이나 모델 API 키 입력 기능이 없습니다. 기존 AI 에이전트가 이 스킬을 읽고 로컬 도구를 실행하는 방식입니다. 웹사이트 자체 채팅에 입력한 문장이 자동으로 연결되지는 않습니다.
+### 이번 체험판의 지원 범위
 
-### 먼저 체험하기
+- 현재 화면의 `nav`·`aside`·탐색 역할 영역과 탭에서 메뉴를 최대 300개까지 검색합니다. 내부에 남아 있는 접힌 메뉴는 `aria-controls` 또는 `<details>`로 상위 메뉴가 확인되면 함께 검색합니다. 폼 입력값과 본문 전체는 검색 목록으로 만들지 않습니다.
+- 동의어와 문구를 매칭해 최대 5개 후보를 보여줍니다. 모호한 요청은 사용자가 후보를 고릅니다. 복잡한 문장·부정 표현·모든 한국어 표현의 이해를 보장하지 않습니다.
+- **FEMS 5개 상위 그룹·15개 하위 메뉴 경로**를 제공합니다. 접히면 내부에서 제거되는 항목도 검색되며, 상위 메뉴 클릭 → 나타난 하위 메뉴 클릭 순서로 안내합니다. 현재 계정에 보이는 상위 그룹만 후보로 제공합니다. 설비 예측은 URL·제목으로 도착을 확인하며, 나머지는 메뉴 클릭 완료까지만 확인합니다. 사이트·권한·메뉴 구조가 바뀌면 실패할 수 있습니다.
+- 검색어·후보는 저장하거나 외부 모델로 보내지 않습니다. 검색에 유료 AI 호출은 없습니다.
+- 안내 대상을 클릭하면 커서·강조·말풍선이 사라지고, 단계 안내는 다음 대상만 표시합니다.
+- 패널 제목을 끌거나 방향키로 이동할 수 있습니다. Shift + 방향키는 크게 이동합니다. 위치만 확장 설정에 기억합니다. −/+는 접기/펼치기, Esc는 안내 중지, ×는 닫기와 에이전트 연결 해제입니다.
 
-[Releases](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1)에서 Windows ZIP을 받아 전체 압축을 풀고 `extension/playground.html`을 Chrome으로 엽니다. **따라 하기**와 **드래그 시연**으로 확인하세요. 연습은 설치·로그인·API 키·네트워크 연결 없이 사용할 수 있습니다.
+등록 정보도 없고 내부에도 없는 하위 메뉴의 범용 추론, 전체 페이지 이동 후 자동 재개, iframe·canvas·사이트 Shadow DOM 내부 탐색, 은행 로그인 후 화면 지원은 아직 검증하지 않았습니다. 창 크기·배율이 바뀌면 오래된 안내를 멈추므로 현재 화면에서 다시 검색하세요. 모든 사이트·업무를 지원하는 완성판이 아닙니다. [진행 계획](docs/ROADMAP.md).
 
-### 실제 웹페이지에서 사용하기
+### 외부 에이전트 연결은 선택
 
-1. Windows ZIP 전체를 풀고 폴더를 유지합니다.
-2. Chrome의 `chrome://extensions` → 개발자 모드 → **압축해제된 확장 프로그램 로드**에서 `extension` 폴더를 선택합니다.
-3. `install-native.cmd`를 한 번 실행합니다. 현재 Windows 계정에 Chrome 연결 도구 위치를 등록합니다. 소스 ZIP을 받은 경우에는 설치 과정에서 .NET Framework 컴파일러로 도구를 빌드합니다. 이미 빌드된 배포 ZIP에는 별도 개발 도구가 필요 없습니다.
-4. 안내할 웹페이지의 확장 아이콘 → **이 탭을 AI 에이전트에 연결**을 누릅니다.
-5. 로컬 명령 실행을 지원하는 AI 에이전트에 다음처럼 요청합니다.
+에이전트가 `inspect`, `point`, `click`, `drag`, `guide`, `stop`, `hide`를 실행할 때만 네이티브 연결을 사용합니다.
 
-> Screen Guide 폴더의 SKILL.md를 읽고, 연결된 웹페이지에서 생산계획 업로드 순서를 보조 커서로 안내해줘. 실제 클릭을 기다려 다음 단계로 넘어가고, 파일 선택과 저장은 내가 직접 할게.
+1. Windows 배포 ZIP을 사용하거나 `build-native.cmd`로 연결 도구를 빌드합니다.
+2. `install-native.cmd`를 한 번 실행합니다. 현재 Windows 계정에 Chrome 연결 도구 위치를 등록합니다.
+3. 확장 팝업의 **외부 에이전트 연결 · 선택** → **이 탭을 AI 에이전트에 연결**을 누르고 선택 권한을 허용합니다.
+4. 로컬 명령을 실행할 수 있는 에이전트에 이 폴더의 [SKILL.md](SKILL.md)를 읽고 안내하도록 요청합니다.
 
-연결된 AI 에이전트의 인증·이용 조건을 사용합니다. 별도 모델 키를 확장에 입력하지 않습니다. `install-native.cmd`는 AI를 설치하거나 사이트를 학습하는 파일이 아니라, Chrome에 연결 프로그램의 위치를 등록하는 파일입니다.
-
-### 패널을 옮기고 접기
-
-**패널 제목을 원하는 위치로 끌어 놓으세요.** 방향키로 10px, Shift + 방향키로 40px씩 옮길 수도 있습니다. 위치 정보만 확장 설정에 저장합니다. 안내 대상을 가릴 때는 잠시 피하고, 다음에 열면 저장한 위치를 사용합니다.
-
-−는 접기, +는 펼치기, Esc는 현재 안내 중지, ×는 닫기와 이 탭 연결 해제입니다. 창 크기가 바뀌어 커서 좌표가 달라지면 안내를 중지하므로 현재 화면에서 다시 요청해주세요.
-
-### 회사마다 순서가 다르면?
-
-AI가 모든 사이트의 업무를 미리 알고 있는 것은 아닙니다. 현재 화면의 메뉴·버튼 정보와 해당 제품의 검증된 절차를 함께 사용해야 합니다. FEMS 예시는 생산계획 업로드의 참고 절차이며, 권한·사이트 버전·회사 규칙을 다시 확인해야 합니다. 모르는 순서는 추측해서 실행하지 않습니다.
-
-### 지원 범위와 보안
-
-Windows + 데스크톱 Chrome 베타입니다. macOS/Linux 연결 도구, 모바일, canvas·iframe·사이트 Shadow DOM 내부 탐색, 입력 오류 자동 해석, FEMS 자체 AI 채팅 연동은 지원하지 않습니다.
-
-입력값·비밀번호·쿠키·페이지 전체 HTML·스크린샷을 수집하지 않습니다. 허용한 탭의 컨트롤 이름·위치·선택자와 안내 상태만 연결된 에이전트에 제공합니다. 이 정보도 업무 내용을 포함할 수 있으므로 회사 정책에 맞는 에이전트 환경을 사용하세요. [상세 보안 설명](SECURITY.md).
-
-현재 실행 파일은 미서명이고 Chrome 웹스토어에 등록하지 않았습니다. Windows나 브라우저의 보안 경고를 우회하지 마세요.
-
-### 업데이트·제거
-
-업데이트 후 확장 새로고침 → 웹페이지 새로고침 → 해당 탭 연결이 필요합니다. 폴더를 이동하면 `install-native.cmd`를 다시 실행합니다. 기존 확장과 새 확장을 동시에 설치하지 마세요.
-
-제거할 때는 등록한 폴더에서 `uninstall-native.cmd`를 실행하고 Chrome에서 확장을 제거합니다. 관리자 권한·네트워크 포트·서비스·자동 시작·방화벽 변경은 사용하지 않습니다.
-
-오류 제보에는 브라우저 버전, 재현 순서, 기대 결과와 실제 결과를 적어주세요. 회사 데이터·계정 정보·실제 운영 화면 캡처는 공개 이슈에 올리지 마세요. 라이선스: [MIT](LICENSE).
-
----
-
-## English
-
-**Visible cursor guidance for AI agents.** Show people where to click and how to drag on the webpage they are already using.
-
-
-> **0.3.0 beta · Windows + desktop Chrome.** This is a guidance tool: it draws demonstrations. Real clicks, file selection and saving stay with the user. It is not a standalone chatbot or an automatic website operator.
-
-
-### What changed
-
-- A small guidance card replaces the manual selector, coordinate, speed and JSON controls.
-- Drag the title to move the card; use arrow keys while the title is focused for keyboard movement. The extension remembers the position.
-- Collapse the card, stop with Escape, or close it to revoke the tab connection.
-- Keep the card inside the viewport after resizing. Move it out of the way only when it covers the target.
-- Existing point, click, drag and user-click-gated sequences remain available to the agent.
-
-### Try it without installing
-
-Download and extract the release ZIP, then open `extension/playground.html` in Chrome. Choose **Start guided practice** / **따라 하기** or the drag demonstration. No account, model key, helper registration or network connection is needed for this local practice.
-
-### Connect your AI agent
-
-1. Download the **Windows ZIP** from [Releases](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1). Extract the entire ZIP into a folder you will keep.
-2. In Chrome, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select the extracted `extension` folder.
-3. Run `install-native.cmd` once. It registers the bundled helper for the current Windows account. No administrator account, background service or open network port is required. If you use a source checkout, run `build-native.cmd` first, or let the installer build the helper using the installed .NET Framework compiler.
-4. Open the webpage you want help with. Click the extension icon, then **이 탭을 AI 에이전트에 연결**. Approve the optional local-program connection permission if you choose to use agent control.
-5. In an AI agent that can execute local Windows commands, ask it to read the extracted folder's `SKILL.md` and guide you on the connected tab.
-
-Example request:
-
-> Read the Screen Guide folder's SKILL.md. On the connected page, show me where to upload a file. Guide me one step at a time and wait for my clicks. I will select files and save changes myself.
-
-The extension does not contain a language model or require its own model API key. Your agent uses its own supported authentication and billing. A website's built-in chat requires a separate integration before it can send Screen Guide commands.
-
-### Agent interface
-
-Resolve the actual folder path, then use the bundled CLI:
+에이전트는 자체 인증·이용 조건을 사용합니다. 기본 Chrome Gemini 패널이나 FEMS 채팅에 자동으로 연결되지 않습니다. 기본 모드로 다시 열면 해당 탭의 기존 에이전트 허용을 해제합니다.
 
 ```powershell
 .\agent\ScreenGuide.exe status
-.\agent\ScreenGuide.exe inspect --filter "Upload"
-.\agent\ScreenGuide.exe point --text "Upload" --label "The upload button is here."
-.\agent\ScreenGuide.exe run .\examples\practice.json
+.\agent\ScreenGuide.exe inspect --filter "예측"
+.\agent\ScreenGuide.exe point --text "AI 예측 관리" --label "이 메뉴를 직접 펼쳐주세요."
 .\agent\ScreenGuide.exe stop
 ```
 
-Use targets returned by `inspect`. Add `--session ID` after the subcommand if multiple tabs are connected. `click` and `drag` animate; they do not dispatch real page actions. A guide step with `"waitFor":"click"` waits for the user's trusted click. See [the skill](SKILL.md) for limits, page selection and recovery.
+### 연습·개발 검사
 
-### Site knowledge and support
-
-The engine works with visible top-level HTML controls. The agent needs verified site instructions for hidden menus, company-specific rules and upload formats; a visible button alone does not establish a correct business process. A FEMS production-upload example is included as a limited reference, not universal website knowledge.
-
-Not supported: macOS/Linux native helper, mobile browsers, automatic semantic lookup inside canvas/iframes/site shadow roots, automatic form correction, file-content inspection, or built-in FEMS chat integration. The interface is currently Korean. This beta is unsigned and is not in the Chrome Web Store; do not bypass browser or Windows security warnings.
-
-### Build and check
+`extension/playground.html`은 로컬 연습 페이지입니다. 다른 사이트에서는 확장을 사용합니다. 다음 검사는 개발자용이며 일반 사용자에게 Node·Python 설치는 필요 없습니다.
 
 ```powershell
-.\build-native.cmd
+node tests/check_search.cjs
 node tests/check_core.cjs
 node tests/check_native_background.cjs
 node tests/check_panel.cjs
+.\build-native.cmd
 python tests/check_native.py
 ```
 
-Python and Node are development/test tools only. End users of the release ZIP do not need them. The native test uses an isolated extension identity and does not modify the registry. Open `tests/renderer-check.html`, `tests/workflow-check.html` and `tests/panel-check.html` in Chrome for browser checks. [Validation details](docs/validation.md).
+[검증 범위·남은 문제](docs/validation.md). 기존 1,000개 가상 프로필 계산은 실제 사용자 조사나 부하 시험이 아닙니다.
 
-### Uninstall and updates
+업데이트할 때는 안내를 중지하고 파일 교체 → 확장 새로고침 → 웹페이지 새로고침을 합니다. 같은 개발용 ID의 확장을 두 개 설치하지 마세요. 기본 모드는 확장을 제거하면 삭제됩니다. 네이티브 도구를 등록했다면 등록한 폴더에서 `uninstall-native.cmd`도 실행합니다.
 
-Run `uninstall-native.cmd` from the registered folder and remove the extension in Chrome. Only this folder's matching helper registration is removed. No Windows service, startup item, scheduled task or firewall rule is installed.
+계정 정보·회사 데이터·운영 화면 캡처를 공개 이슈에 올리지 마세요. [보안 범위](SECURITY.md) · [MIT 라이선스](LICENSE).
 
-For updates, stop active guidance, replace the files, reload the extension in Chrome, reload the webpage and connect that tab again. If the folder moves, register it again. Only one Chrome profile can own the helper at a time. The beta uses a stable development extension ID; do not install two copies simultaneously.
+## English
 
-### Contributing
+**Type the screen you want to find in your browser and follow visible cursor guidance.**
 
-Use a local test page or demo account. Do not attach credentials, customer data or production screenshots to issues. Include browser/version, steps, expected result and actual result. Keep page actions in the user's control and preserve explicit per-tab authorization. Security issues: follow [SECURITY.md](SECURITY.md).
+The main branch is **0.4.0-preview.4**, an early hands-on build. Basic navigation search runs locally with no model key, Codex app, native helper or paid model calls. It matches menu text and aliases; it is not an AI chatbot. Users perform real clicks. The [older 0.3.0 release](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) does not include the new search.
 
-[MIT License](LICENSE) · Made by [go8105](https://github.com/go8105).
+### Install and try
+
+1. Download the **Source ZIP** above and extract it. Basic mode does not need a build.
+2. Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select `extension`. This is not a Chrome Web Store release.
+3. On the webpage, open the extension and choose **이 화면에서 찾기** (find on this page).
+4. Enter your goal in **어떤 화면을 찾으세요?**, then choose **찾기** (find).
+5. Select a candidate and follow the cursor. Click the actual site controls yourself.
+
+The interface and goal aliases are currently Korean. On FEMS, `설비별 예측 어디로 가?` offers a verified equipment-forecast route, waits for the user's menu clicks and checks both URL path and heading for arrival. Other sites can also search hidden navigation items when an explicit aria-controls or details relationship identifies the parent. Developer-driven browser clicks are regression checks, not evidence of independent human usability.
+
+### Scope and optional agent control
+
+Search indexes at most 300 controls in navigation/aside/menu/tab regions, including hidden DOM items with an explicit parent relationship, and shows up to five candidates. It excludes form values and whole-page text. Queries and candidates are not stored or sent to a model. Unknown or ambiguous goals remain unsupported or require a candidate choice.
+
+The preview registers 15 FEMS submenu paths in five groups, including items removed from the DOM while collapsed. Only visible, enabled parent groups are offered. Guidance waits for parent and child clicks, resolving the child in its own group after expansion. Equipment forecast checks URL and heading; other paths confirm menu clicks only. Items absent from both the DOM and the registered catalog remain unsupported. Generic unknown-menu reasoning, automatic resume after full document navigation, iframe/canvas/site-shadow-root lookup, broad zoom coverage and authenticated banking pages are not verified. Resize stops stale guidance; reissue it for the new layout. See [roadmap](docs/ROADMAP.md) and [validation](docs/validation.md).
+
+Clicking a target clears its cursor, highlight and caption; a multi-step guide then shows only the next target. Panel and toolbar icons use matching vector geometry.
+
+Drag or keyboard-move the panel title; Shift + arrows move farther. The extension remembers panel position only. −/+ collapse/expand, Escape stops and × closes/revokes.
+
+For agent control on Windows, build or use the packaged helper, run `install-native.cmd`, expand **외부 에이전트 연결 · 선택** in the popup, and connect this tab. Ask your local agent to read [SKILL.md](SKILL.md). Its own authentication and usage terms apply. This does not connect to Chrome's built-in Gemini panel or a website's chat. Reopening basic mode revokes the tab's existing agent grant.
+
+For updates, stop guidance, replace files, reload the extension and reload the webpage. Avoid duplicate installations of the stable development extension ID. Remove the extension to uninstall basic mode; run `uninstall-native.cmd` from the registered folder if you installed the optional helper.
+
+The checks above are developer-only; end users do not need Node or Python. The Windows helper is unsigned. Do not bypass security warnings or post credentials, customer information or production screenshots publicly. [Security](SECURITY.md) · [MIT](LICENSE).
