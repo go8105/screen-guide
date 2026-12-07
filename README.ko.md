@@ -2,7 +2,7 @@
 
 **AI의 설명을 실제 화면 위의 보조 커서로 보여주는 에이전트 스킬입니다.**
 
-[English](README.md) · [Windows 베타 다운로드](https://github.com/go8105/screen-guide/releases/latest) · [에이전트 스킬](SKILL.md) · [보안 설명](SECURITY.md)
+[English](README.md) · [Windows 베타 다운로드](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [에이전트 스킬](SKILL.md) · [보안 설명](SECURITY.md)
 
 > 0.3.0 베타 · Windows + 데스크톱 Chrome. 보조 커서는 시범을 보이며, 실제 클릭·파일 선택·저장은 사용자가 직접 합니다.
 
@@ -20,7 +20,7 @@
 
 ## 먼저 체험하기
 
-[Releases](https://github.com/go8105/screen-guide/releases/latest)에서 Windows ZIP을 받아 전체 압축을 풀고 `extension/playground.html`을 Chrome으로 엽니다. **따라 하기**와 **드래그 시연**으로 확인하세요. 연습은 설치·로그인·API 키·네트워크 연결 없이 사용할 수 있습니다.
+[Releases](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1)에서 Windows ZIP을 받아 전체 압축을 풀고 `extension/playground.html`을 Chrome으로 엽니다. **따라 하기**와 **드래그 시연**으로 확인하세요. 연습은 설치·로그인·API 키·네트워크 연결 없이 사용할 수 있습니다.
 
 ## 실제 웹페이지에서 사용하기
 

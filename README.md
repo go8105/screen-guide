@@ -2,7 +2,7 @@
 
 **Visible cursor guidance for AI agents.** Show people where to click and how to drag on the webpage they are already using.
 
-[한국어 안내](README.ko.md) · [Download Windows beta](https://github.com/go8105/screen-guide/releases/latest) · [Agent skill](SKILL.md) · [Security](SECURITY.md)
+[한국어 안내](README.ko.md) · [Download Windows beta](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1) · [Agent skill](SKILL.md) · [Security](SECURITY.md)
 
 > **0.3.0 beta · Windows + desktop Chrome.** This is a guidance tool: it draws demonstrations. Real clicks, file selection and saving stay with the user. It is not a standalone chatbot or an automatic website operator.
 
@@ -22,7 +22,7 @@ Download and extract the release ZIP, then open `extension/playground.html` in C
 
 ## Connect your AI agent
 
-1. Download the **Windows ZIP** from [Releases](https://github.com/go8105/screen-guide/releases/latest). Extract the entire ZIP into a folder you will keep.
+1. Download the **Windows ZIP** from [Releases](https://github.com/go8105/screen-guide/releases/tag/v0.3.0-beta.1). Extract the entire ZIP into a folder you will keep.
 2. In Chrome, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select the extracted `extension` folder.
 3. Run `install-native.cmd` once. It registers the bundled helper for the current Windows account. No administrator account, background service or open network port is required. If you use a source checkout, run `build-native.cmd` first, or let the installer build the helper using the installed .NET Framework compiler.
 4. Open the webpage you want help with. Click the extension icon, then **이 탭을 AI 에이전트에 연결**. Approve the optional local-program connection permission if you choose to use agent control.
